@@ -67,6 +67,14 @@ internal class Program
                         lista.Llenar(cantidad, minimo, maximo);
                         Console.WriteLine("Lista llenada :) ");
                         break;
+                    case 7:
+                        MiListaEnlazada pares = lista.ObtenerPares();
+                        Console.WriteLine("Números pares: " + pares);
+                        break;
+                    case 8:
+                        MiListaEnlazada primos = lista.ObtenerPrimos();
+                        Console.WriteLine("Números primos: " + primos);
+                        break;
                     case 15:
                         Console.WriteLine("Adios guapo ;)");
                         break;
