@@ -9,6 +9,7 @@
         {
             Dato = dato;
             Siguiente = null;
+
         }
     }
 }
