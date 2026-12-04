@@ -1,5 +1,6 @@
 ﻿using ListaEnlazada.Logica;
 using System.Linq.Expressions;
+using System.Diagnostics;
 internal class Program
 {
     static MiListaEnlazada lista = new MiListaEnlazada();
@@ -38,8 +39,8 @@ internal class Program
 
                         else
                         {
-                            int valor = LeerEntero("Valor: ");
-                            if (lista.EliminarValor(valor))
+                            int valor67 = LeerEntero("Valor: ");
+                            if (lista.EliminarValor(valor67))
                             {
                                 Console.WriteLine("Eliminado");
 
@@ -74,6 +75,58 @@ internal class Program
                     case 8:
                         MiListaEnlazada primos = lista.ObtenerPrimos();
                         Console.WriteLine("Números primos: " + primos);
+                        break;
+                    case 9:
+                        int valor = LeerEntero("Valor a buscar: ");
+                        Stopwatch reloj = Stopwatch.StartNew();
+                        int posicion4 = lista.BusquedaSecuencial(valor);
+                        reloj.Stop();
+
+                        if(posicion4 == -1)
+                        {
+                            Console.WriteLine("No encontrado ");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Encontrado en la posición: " + posicion4);
+                        }
+                        MostrarTiempo(reloj);
+                        break;
+                    case 10:
+
+                        int valor2 = LeerEntero("Valor a buscar: ");
+                        int comparaciones;
+                        Stopwatch reloj2 = Stopwatch.StartNew();
+                        int posicion5 = lista.BusquedaSecuencialMejoraada(valor2, out comparaciones);
+                        reloj2.Stop();
+                        if (posicion5 == -1)
+                        {
+                            Console.WriteLine("No encontrado ");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Encontrado en la posición: " + posicion5);
+                        }
+                        MostrarTiempo(reloj2);
+                        break;
+
+                    case 11:
+                        int valor3 = LeerEntero("Valor a buscar: ");
+                        Stopwatch reloj3 = Stopwatch.StartNew();
+                        MiListaEnlazada posiciones = lista.BuscarTodos(valor3);
+                        reloj3.Stop();
+                        
+                        if (posiciones.EstaVacia)
+                        {
+                            Console.WriteLine("No encontrado ");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Veces encontrado: : " + posiciones.Cantidad);
+                            Console.WriteLine("Posiciones: ");
+                            Console.WriteLine(posiciones);
+                        }
+                        MostrarTiempo(reloj3);
                         break;
                     case 15:
                         Console.WriteLine("Adios guapo ;)");
@@ -123,5 +176,17 @@ internal class Program
             Console.WriteLine("Introduce un número válido.");
         }
         return numero;
+    }
+
+    static void MostrarTiempo(Stopwatch reloj) {
+        double nanosTotales = reloj.ElapsedTicks * (1000000000.0 / Stopwatch.Frequency);
+        long total = (long)nanosTotales;
+        long minutos = total / 60000000000;
+        long segundos = (total / 1000000000) % 60;
+        long milisegundos = (total / 1000000) % 1000;
+        long nanosegundos = total % 1000000;
+        Console.WriteLine("Tiemppo: " + minutos + " min, " + segundos + " s, "+milisegundos+" ms "+ nanosegundos + "ns");
+        Console.WriteLine("Total en nanosegundos: " + total);
+        
     }
 }
