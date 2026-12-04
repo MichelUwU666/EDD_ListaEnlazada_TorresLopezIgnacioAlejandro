@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EDD_ListaEnlazada_TorresLopezIgnacioAlejandro")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3f013927a8af2fd14f90515415e7ff8ff1cce8cf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+04f8bc604d8b959474bbb768a91b28df8508630b")]
 [assembly: System.Reflection.AssemblyProductAttribute("EDD_ListaEnlazada_TorresLopezIgnacioAlejandro")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EDD_ListaEnlazada_TorresLopezIgnacioAlejandro")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

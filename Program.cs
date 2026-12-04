@@ -128,6 +128,38 @@ internal class Program
                         }
                         MostrarTiempo(reloj3);
                         break;
+
+                    case 12:
+                        Console.WriteLine("Antes: ");
+                        MostrarSiEsChica();
+
+                        Stopwatch reloj4 = Stopwatch.StartNew();
+                        lista.OrdenamientoBurbuja();
+                        reloj4.Stop();
+                        Console.WriteLine("Después: ");
+                        MostrarSiEsChica();
+                        MostrarTiempo(reloj4);
+                        break;
+                    case 13:
+                        Console.WriteLine("Antes: ");
+                        MostrarSiEsChica();
+                        Stopwatch reloj5 = Stopwatch.StartNew();
+                        lista.OrdenamientoSeleccion();
+                        reloj5.Stop();
+                        Console.WriteLine("Después: ");
+                        MostrarSiEsChica();
+                        MostrarTiempo(reloj5);
+                        break;
+                    case 14:
+                        Console.WriteLine("Antes: ");
+                        MostrarSiEsChica();
+                        Stopwatch reloj6 = Stopwatch.StartNew();
+                        lista.OdenamientoInsercion();
+                        reloj6.Stop();
+                        Console.WriteLine("Después: ");
+                        MostrarSiEsChica();
+                        MostrarTiempo(reloj6);
+                        break;
                     case 15:
                         Console.WriteLine("Adios guapo ;)");
                         break;
@@ -188,5 +220,17 @@ internal class Program
         Console.WriteLine("Tiemppo: " + minutos + " min, " + segundos + " s, "+milisegundos+" ms "+ nanosegundos + "ns");
         Console.WriteLine("Total en nanosegundos: " + total);
         
+    }
+
+    static void MostrarSiEsChica()
+    {
+        if (lista.Cantidad <= 100)
+        {
+            Console.WriteLine(lista);
+        }
+        else
+        {
+            Console.WriteLine("Lista de "+ lista.Cantidad + " elementos, no se muestra ");
+        }
     }
 }

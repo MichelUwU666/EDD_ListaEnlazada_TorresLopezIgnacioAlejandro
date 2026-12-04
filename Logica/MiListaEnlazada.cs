@@ -281,4 +281,91 @@
         return posiciones;
     }
 
+    public void OrdenamientoBurbuja()
+    {
+        if (_cantidad < 2)
+        {
+            return;
+        }
+
+        for (int i = 0; i < _cantidad - 1; i++)
+        {
+            Nodo actual = _inicio;
+            Nodo siguiente = _inicio.Siguiente;
+            for (int j = 0; j < _cantidad - 1 - i; j++)
+            {
+                if (actual.Dato > actual.Siguiente.Dato)
+                {
+                    int aux = actual.Dato;
+                    actual.Dato = actual.Siguiente.Dato;
+                    actual.Siguiente.Dato = aux;
+                }
+                actual = actual.Siguiente;
+            }
+        }
+    }
+
+    public void OrdenamientoSeleccion()
+    {
+        Nodo i = _inicio;
+
+        while (i != null && i.Siguiente != null)
+        {
+            Nodo minimo = i;
+            Nodo j = i.Siguiente;
+
+            while (j!= null)
+            {
+                if (j.Dato < minimo.Dato)
+                {
+                    minimo = j;
+
+                }
+                j = j.Siguiente;
+
+            }
+            int aux = i.Dato;
+            i.Dato = minimo.Dato;
+            minimo.Dato = aux;
+            i = i.Siguiente;
+
+        }
+    }
+
+    public void OdenamientoInsercion()
+    {
+        if (_cantidad < 2)
+        {
+            return;
+        }
+        Nodo ordenado = null;
+        Nodo actual = _inicio;
+
+        while (actual != null)
+        {
+            Nodo siguiente = actual.Siguiente;
+            if (ordenado == null || actual.Dato < ordenado.Dato)
+            {
+                actual.Siguiente = ordenado;
+                ordenado = actual;
+            }
+            else
+            {
+                Nodo temp = ordenado;
+                while (temp.Siguiente != null && temp.Siguiente.Dato < actual.Dato)
+                {
+                    temp = temp.Siguiente;
+                }
+                actual.Siguiente = temp.Siguiente;
+                temp.Siguiente = actual;
+            }
+            actual = siguiente;
+        }
+        _inicio = ordenado;
+        Nodo ultimo = _inicio;
+        while (ultimo.Siguiente != null)
+        {
+            ultimo = ultimo.Siguiente;
+        }
+    }
 }
